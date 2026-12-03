@@ -1,0 +1,7 @@
+[
+  { "id": "case-01", "jd": "Senior Backend Engineer\nLocation: Berlin\n\nWe are looking for a senior engineer to own our routing services.\n\nRequirements:\n- 5+ years building backend services with Node.js\n- Strong knowledge of PostgreSQL and query optimisation\n- Experience designing distributed systems\n- Mentor junior engineers and communicate clearly with product\n\nNice to have:\n- Experience with Kubernetes\n- Familiarity with fintech compliance\n", "company_url": "http://localhost:8099/acme/", "days": 5 },
+  { "id": "case-02-no-hiring-page", "jd": "Frontend Engineer\n\nRequirements:\n- 3+ years of React\n- Solid TypeScript\n- Collaborate with designers\n\nBonus points for:\n- Experience with accessibility audits\n", "company_url": "http://localhost:8099/globex/", "days": 3 },
+  { "id": "case-03-stub", "jd": "Backend dev wanted. Node and Postgres.", "company_url": "http://localhost:8099/globex/", "days": 2 },
+  { "id": "case-04-dead-site", "jd": "Data Engineer\n\nRequirements:\n- Strong SQL\n- Experience with Airflow\n", "company_url": "http://localhost:9/nothing/", "days": 60 },
+  { "id": "case-05-bad-days", "jd": "Anything\n- x", "company_url": "", "days": 0 }
+]
