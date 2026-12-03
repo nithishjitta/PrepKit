@@ -1,0 +1,17 @@
+{
+  "name": "prepkit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI Interview Prep Kit — research-driven, edit-safe interview preparation",
+  "workspaces": ["backend", "frontend"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "evaluate": "node backend/src/cli/evaluate.js",
+    "test": "npm test --workspace backend",
+    "dev:backend": "npm run dev --workspace backend",
+    "dev:frontend": "npm run dev --workspace frontend",
+    "start:backend": "npm start --workspace backend",
+    "build:frontend": "npm run build --workspace frontend"
+  }
+}
