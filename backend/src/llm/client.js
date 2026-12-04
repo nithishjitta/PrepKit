@@ -75,6 +75,7 @@ export function createLlm(opts = {}) {
         if (res.status === 429) budget.penalize(wait);
         await doSleep(wait); continue;
       }
+      if (res.status === 404) throw new LlmError('LLM_MODEL_NOT_FOUND', `Model "${body.model}" is not available to this API key. Set LLM_MODEL in .env (list models: GET ${cfg.baseUrl}/models).`);
       if (res.status === 401 || res.status === 403) throw new LlmError('LLM_AUTH', 'LLM provider rejected the API key.');
       throw new LlmError(res.status === 429 ? 'LLM_RATE_LIMITED' : 'LLM_UNAVAILABLE', `LLM provider error ${res.status}: ${text.slice(0, 200)}`);
     }
@@ -89,7 +90,9 @@ export function createLlm(opts = {}) {
       const messages = [{ role: 'system', content: `${SYSTEM_RULES}\n\n${system}` }, { role: 'user', content: user }];
       let lastErr;
       for (let repair = 0; repair < 3; repair++) {
-        const data = await post({ model: fast ? cfg.fastModel : cfg.model, messages, temperature, max_tokens: maxTokens, response_format: { type: 'json_object' } });
+        const model = fast ? cfg.fastModel : cfg.model;
+        const reasoning = /gpt-oss/i.test(model); // reasoning models spend max_tokens on hidden thinking: give headroom, keep effort low
+        const data = await post({ model, messages, temperature, max_tokens: reasoning ? maxTokens + 2000 : maxTokens, ...(reasoning ? { reasoning_effort: 'low' } : {}), response_format: { type: 'json_object' } });
         const content = data?.choices?.[0]?.message?.content ?? '';
         try {
           const obj = extractJson(content);

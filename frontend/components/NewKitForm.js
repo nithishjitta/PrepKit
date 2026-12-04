@@ -34,13 +34,13 @@ export default function NewKitForm({ onCreated }) {
 
   return (
     <form onSubmit={submit} className="card grid gap-3" aria-label="Create a prep kit">
-      <h2 className="text-lg font-semibold">New prep kit</h2>
-      <label className="grid gap-1 text-sm font-medium">Job description
+      <div><p className="eyebrow">New file</p><h2 className="text-2xl">Job description + company</h2></div>
+      <label className="grid gap-1 text-sm font-semibold">Job description
         <textarea className="input min-h-40" required maxLength={20000} value={jd} onChange={(e) => setJd(e.target.value)} placeholder="Paste the posting. Short descriptions are fine — the kit will say it is thin rather than invent requirements." />
       </label>
       <div className="grid gap-3 sm:grid-cols-[1fr_8rem]">
-        <label className="grid gap-1 text-sm font-medium">Company website<input className="input" inputMode="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://company.com" /></label>
-        <label className="grid gap-1 text-sm font-medium">Days to prepare<input className="input" type="number" min={1} max={90} required value={days} onChange={(e) => setDays(e.target.value)} /></label>
+        <label className="grid gap-1 text-sm font-semibold">Company website<input className="input" inputMode="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://company.com" /></label>
+        <label className="grid gap-1 text-sm font-semibold">Days to prepare<input className="input" type="number" min={1} max={90} required value={days} onChange={(e) => setDays(e.target.value)} /></label>
       </div>
       {error && <Banner kind="error">{error}</Banner>}
       {info && <Banner>{info}</Banner>}

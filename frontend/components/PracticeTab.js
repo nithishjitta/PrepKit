@@ -31,13 +31,13 @@ export default function PracticeTab({ kitId, kit }) {
       <section aria-label="Flashcard practice" className="grid content-start gap-3">
         {error && <Banner kind="error">{error}</Banner>}
         <div className="flex items-center justify-between text-sm text-slate-600"><span>Card {Math.min(i + 1, queue.length)} of {queue.length}</span><span>{st.covered}/{st.total} covered · {st.due_now} due</span></div>
-        <div className="h-2 overflow-hidden rounded bg-slate-200" role="progressbar" aria-valuemin={0} aria-valuemax={st.total} aria-valuenow={st.covered}><div className="h-full bg-brand-600 transition-all" style={{ width: `${(st.covered / Math.max(1, st.total)) * 100}%` }} /></div>
+        <div className="h-2 overflow-hidden rounded bg-slate-200" role="progressbar" aria-valuemin={0} aria-valuemax={st.total} aria-valuenow={st.covered}><div className="h-full bg-brand-600 transition-all duration-500" style={{ width: `${(st.covered / Math.max(1, st.total)) * 100}%` }} /></div>
         {done ? (
           <div className="card grid gap-3 text-center"><p className="text-lg font-semibold">Session complete 🎉</p><p className="text-sm text-slate-600">Cards you were least sure about come first next time.</p><button className="btn-primary mx-auto" onClick={() => load(true)}>Start next session</button></div>
         ) : (
-          <div className="card grid min-h-56 content-between gap-4">
-            <div><p className="text-xs uppercase tracking-wide text-slate-500">Front</p><p className="text-xl font-semibold">{card.front}</p>
-              {shown && <><p className="mt-4 text-xs uppercase tracking-wide text-slate-500">Back</p><p className="whitespace-pre-wrap text-lg">{card.back || <em className="text-slate-400">No answer written — add one in the Flashcards tab.</em>}</p></>}</div>
+          <div className="card grid min-h-72 content-between gap-5 !p-6">
+            <div><p className="text-xs uppercase tracking-wide text-slate-500">Front</p><p className="font-display text-3xl leading-snug">{card.front}</p>
+              {shown && <><p className="mt-6 border-t border-dashed border-stone-300 pt-4 text-xs uppercase tracking-wide text-stone-500">Answer</p><p className="whitespace-pre-wrap text-lg">{card.back || <em className="text-slate-400">No answer written — add one in the Flashcards tab.</em>}</p></>}</div>
             {!shown ? <button className="btn-primary" onClick={() => setShown(true)}>Reveal answer <kbd className="rounded bg-white/20 px-1 text-xs">space</kbd></button>
               : <div role="group" aria-label="How confident were you?"><p className="mb-1 text-sm text-slate-600">How confident were you?</p><div className="grid grid-cols-5 gap-1.5">{[1, 2, 3, 4, 5].map((c) => <button key={c} disabled={busy} className="btn-ghost flex-col !py-2" onClick={() => rate(c)}><span className="font-semibold">{c}</span><span className="text-[11px] text-slate-500">{LABEL[c]}</span></button>)}</div></div>}
           </div>)}

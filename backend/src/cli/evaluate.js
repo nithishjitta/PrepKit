@@ -63,4 +63,4 @@ await Promise.all(Array.from({ length: Math.min(concurrency, cases.length) }, as
 await writeOut();
 const ok = results.filter((r) => r?.status === 'ok').length;
 console.error(`Done: ${ok}/${cases.length} ok in ${((Date.now() - started) / 1000).toFixed(1)}s → ${values.output}`);
-process.exit(0);
+process.exitCode = 0;
